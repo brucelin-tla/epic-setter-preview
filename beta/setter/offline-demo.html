@@ -1,0 +1,1051 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EPIC Setter — OFFLINE TEST COPY</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⚡</text></svg>">
+<style>
+:root{--bg:#F6F7FA;--bg2:#FFFFFF;--surface:#FFFFFF;--surface2:#F0F1F5;--border:#E7E8EC;--text:#121826;--text2:#6D717F;--muted:#9EA2AD;--accent:#253984;--gold:#C4A95B;--ink:#121826;--success:#3C7E44;--success-bg:#E1FBE8;--info:#273FA8;--info-bg:#DEE9FC;--warning:#87451D;--warning-bg:#FFFBEC;--warn-badge:#CB7C2E;--warn-badge-bg:#FCF4CB;--red:#87451D;--blue:#273FA8;--radius:12px;--radius-sm:8px;--font-display:Georgia,serif;--font-sans:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:var(--font-sans);background:var(--bg);color:var(--text);line-height:1.5;padding:16px;padding-top:40px}
+.wrap{max-width:1080px;margin:0 auto;visibility:hidden}
+a.back{color:var(--text2);font-size:.78rem;text-decoration:none}a.back:hover{color:var(--text)}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;border-bottom:1px solid var(--border);background:var(--bg2);border-radius:var(--radius);margin:8px 0 14px;box-shadow:0 1px 3px rgba(18,24,38,.05)}
+.brand h1{font-family:var(--font-display);font-size:1.2rem;font-weight:700;color:var(--warn-badge)}
+.brand .sub{font-size:.72rem;color:var(--text2)}
+.stats{display:flex;gap:6px}.stat{text-align:center;padding:4px 11px;background:var(--sand,#F7F3E8);border-radius:var(--radius-sm)}
+.stat b{font-size:1.05rem;display:block;line-height:1.1;color:var(--ink)}.stat span{font-size:.62rem;color:var(--text2);text-transform:uppercase;letter-spacing:.4px}
+.grid{display:grid;grid-template-columns:220px minmax(0,1fr);gap:14px;align-items:start}
+@media(max-width:820px){.grid{grid-template-columns:1fr}}
+.panel{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:13px;margin-bottom:12px;box-shadow:0 1px 3px rgba(18,24,38,.04)}
+.lbl{font-size:.66rem;color:var(--text2);text-transform:uppercase;letter-spacing:.5px;margin-bottom:8px;font-weight:600}
+.qhead{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px;font-size:.82rem}.qhead .m{color:var(--text2);font-size:.72rem}
+.tabrow{display:flex;flex-direction:column;gap:6px;margin-bottom:10px}
+.tabbtn{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:9px 11px;font-size:.8rem;font-weight:700;border-radius:var(--radius-sm);background:var(--surface);border:1px solid var(--border);color:var(--text);cursor:pointer;text-align:left}
+.tabbtn.active{background:var(--warn-badge-bg);border-color:var(--gold);color:var(--warn-badge)}
+.tabn{font-size:.68rem;font-weight:800;background:var(--surface2);color:var(--text2);padding:2px 7px;border-radius:999px}
+.tabbtn.active .tabn{background:#fff;color:var(--warn-badge)}
+.tabdue{font-size:.62rem;font-weight:800;color:#87451D;background:#FFFBEC;padding:2px 7px;border-radius:999px}
+.qcard{display:flex;gap:9px;align-items:center;padding:9px 11px;border-radius:var(--radius-sm);background:var(--surface);border:1px solid var(--border);margin-bottom:7px;cursor:pointer}
+.qcard.active{background:var(--warn-badge-bg);border-color:var(--gold)}
+.qbody{flex:1;min-width:0}.qname{font-weight:700;font-size:.86rem}.qreason{font-size:.72rem;color:var(--text2)}
+.qsrc{font-size:.6rem;font-weight:700;padding:2px 7px;border-radius:999px;background:var(--surface2);color:var(--text2)}
+.pd-head{display:flex;align-items:center;gap:11px}
+.avatar{width:40px;height:40px;border-radius:50%;background:var(--warn-badge-bg);color:var(--warn-badge);display:flex;align-items:center;justify-content:center;font-weight:700}
+.nm{font-size:1.05rem;font-weight:700}.psub{font-size:.78rem;color:var(--text2)}
+.pill{margin-left:auto;font-size:.7rem;font-weight:700;padding:4px 11px;border-radius:999px;background:var(--warn-badge-bg);color:var(--warn-badge)}
+.callinfo{display:flex;gap:14px;flex-wrap:wrap;font-size:.72rem;color:var(--text2);margin-top:9px;border-top:1px solid var(--border);padding-top:9px}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{font-size:.76rem;font-weight:600;padding:7px 12px;border-radius:999px;background:var(--bg2);border:1px solid var(--border);color:var(--text);cursor:pointer}
+.chip.sel{background:var(--success-bg);border-color:var(--success);color:var(--success)}
+.chip.no.sel{background:var(--warning-bg);border-color:var(--warning);color:var(--warning)}
+.say{font-size:.95rem;line-height:1.5;background:var(--bg2);border:1px solid var(--border);border-left:3px solid var(--gold);border-radius:var(--radius-sm);padding:11px 13px}
+.fitbar{margin:9px 0;font-size:.82rem;font-weight:700}
+.fit-hot{color:var(--success)}.fit-mid{color:var(--warn-badge)}.fit-no{color:var(--warning)}
+.book{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:560px){.book{grid-template-columns:1fr}}
+.cal-dates{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-bottom:8px}
+.cal-date{text-align:center;padding:5px 2px;font-size:.63rem;border-radius:7px;background:var(--bg2);border:1px solid var(--border);color:var(--text2);cursor:pointer;line-height:1.3}
+.cal-date .dow{display:block;font-weight:800;color:var(--text)}.cal-date.wknd{opacity:.55}
+.cal-date.sel{background:var(--success-bg);border-color:var(--success);color:var(--success)}.cal-date.sel .dow{color:var(--success)}
+.cal-times{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:8px}
+.cal-time{padding:6px 10px;font-size:.74rem;border-radius:8px;background:var(--bg2);border:1px solid var(--border);color:var(--text);cursor:pointer}
+.cal-time.sel{background:var(--success-bg);border-color:var(--success);color:var(--success)}
+.cstatus{font-size:.78rem;color:var(--text2)}.cstatus.ok{color:var(--success);font-weight:600}
+.disp{display:flex;gap:7px;flex-wrap:wrap;align-items:center}
+.opt{display:inline-flex;align-items:center;gap:6px;padding:8px 12px;font-size:.8rem;border-radius:var(--radius-sm);background:var(--bg2);border:1px solid var(--border);cursor:pointer}
+.opt.sel{background:var(--success-bg);border-color:var(--success);color:var(--success)}
+kbd{font-family:inherit;font-size:.62rem;font-weight:800;background:var(--surface);border:1px solid var(--border);border-radius:5px;padding:2px 6px;color:var(--text2)}
+.btn{padding:10px 16px;border:none;border-radius:var(--radius-sm);font-weight:800;font-size:.9rem;cursor:pointer;background:var(--gold);color:var(--ink);margin-left:auto}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#fff;border:1px solid var(--gold);color:var(--warn-badge);padding:10px 18px;border-radius:999px;font-size:.85rem;font-weight:600;opacity:0;transition:.3s;pointer-events:none;box-shadow:0 4px 16px rgba(18,24,38,.14)}
+.toast.show{opacity:1}
+/* ── mobile-first (Setter is used mostly on phones) ── */
+@media(max-width:640px){
+  body{padding:12px;padding-top:40px}
+  header{flex-wrap:wrap;padding:11px 13px;gap:8px}
+  .brand h1{font-size:1.2rem}.brand .sub{font-size:.78rem}
+  .stats{width:100%;gap:6px}.stat{flex:1;padding:7px 4px}.stat b{font-size:1.1rem}
+  .say{font-size:1rem}
+  .tabbtn{font-size:.86rem;padding:12px 13px}
+  .chip{font-size:.88rem;padding:11px 14px}
+  .cal-date{padding:8px 2px;font-size:.66rem}
+  .cal-time{padding:10px 13px;font-size:.84rem}
+  .disp{gap:8px}
+  .opt{font-size:.92rem;padding:12px 10px;flex:1 1 42%;justify-content:center}
+  .btn{margin-left:0;width:100%;padding:15px;font-size:1.02rem;order:9}
+  .rm-step{font-size:.72rem;padding:9px 3px}
+  .rm-card .btnrow button,.rm-card .btnrow a{min-width:44%}
+}
+/* ── Text Roadmap (2026-07-08) ── */
+.modeToggle{display:flex;gap:6px}
+.modebtn{flex:1;padding:9px 10px;font-size:.8rem;font-weight:800;border-radius:var(--radius-sm);border:1px solid var(--border);background:var(--bg2);color:var(--text2);cursor:pointer}
+.modebtn.active{background:var(--warn-badge-bg);border-color:var(--gold);color:var(--warn-badge)}
+.rm-stepper{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:9px}
+.rm-step{flex:1;min-width:36px;text-align:center;padding:7px 3px;border-radius:8px;font-size:.68rem;font-weight:800;background:var(--surface2);color:var(--text2);cursor:pointer;border:1px solid transparent}
+.rm-step .n{display:block;font-size:.82rem}
+.rm-step.done{background:var(--success-bg);color:var(--success)}
+.rm-step.cur{background:var(--warn-badge-bg);color:var(--warn-badge);border-color:var(--gold)}
+.rm-stephead{font-size:.82rem;color:var(--text2)}
+.rm-stephead b{color:var(--ink)}
+.rm-card{border:1px solid var(--border);border-radius:var(--radius-sm);padding:11px 12px;margin-bottom:10px;background:var(--bg2)}
+.rm-card.sent{border-left:3px solid var(--gold)}
+.rm-card.rec{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold) inset}
+.rm-card .t{font-weight:700;font-size:.84rem;margin-bottom:5px}
+.rm-card .rec-badge{display:inline-block;font-size:.62rem;font-weight:800;color:var(--warn-badge);background:var(--warn-badge-bg);padding:2px 8px;border-radius:999px;margin-bottom:6px}
+.rm-card .body{font-size:.88rem;line-height:1.5;background:var(--surface);border-radius:8px;padding:9px 10px;margin-bottom:8px;white-space:pre-wrap}
+.rm-card .btnrow{display:flex;gap:6px;flex-wrap:wrap}
+.rm-card .btnrow button,.rm-card .btnrow a{flex:1;min-width:100px;padding:8px 10px;font-size:.76rem;font-weight:700;border-radius:8px;border:1px solid var(--border);background:var(--surface);color:var(--text);cursor:pointer;text-align:center;text-decoration:none;box-sizing:border-box}
+.rm-card .btnrow button.pri{background:var(--gold);color:var(--ink);border-color:var(--gold)}
+.rm-resp{display:flex;gap:6px;flex-wrap:wrap;margin-top:9px}
+.rm-resp button{padding:7px 11px;font-size:.74rem;font-weight:700;border-radius:999px;background:var(--surface);border:1px solid var(--border);color:var(--text);cursor:pointer}
+.rm-resp button.sel{background:var(--success-bg);border-color:var(--success);color:var(--success)}
+.rm-next{margin-top:10px;padding:9px 11px;background:var(--info-bg);color:var(--info);border-radius:8px;font-size:.8rem;font-weight:600}
+.rm-next button{margin-left:8px;padding:5px 11px;font-size:.74rem;font-weight:800;border-radius:999px;border:none;background:var(--accent);color:#fff;cursor:pointer}
+.rm-note{width:100%;padding:8px 10px;border-radius:8px;border:1px solid var(--border);font-size:.82rem;margin-top:8px;font-family:inherit;box-sizing:border-box}
+.rm-badge{font-size:.6rem;font-weight:800;color:var(--warn-badge);background:var(--warn-badge-bg);padding:2px 7px;border-radius:999px;margin-left:6px;vertical-align:middle}
+#offlineBanner{position:fixed;top:0;left:0;right:0;z-index:3000;background:#121826;color:#fff;padding:9px 14px;font:700 .76rem -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;text-align:center;letter-spacing:.2px}
+</style>
+</head>
+<body>
+<div id="offlineBanner">🧪 OFFLINE TEST COPY — fake prospects &amp; fake content, nothing here touches the live system. Refresh the page to reset.</div>
+<!-- ===== OFFLINE MOCK (2026-07-08) — same window.EPIC_SB interface the real
+     tool expects (from/select/eq/in/order/limit/insert/update/upsert +
+     auth.getSession + functions.invoke), backed by an in-memory fake dataset
+     instead of the real Supabase project. Everything below this — the main
+     app script and the Text Roadmap engine — is copied byte-for-byte from
+     beta/setter/index.html, unmodified, so this test copy runs the exact
+     same UI/logic code that ships. Nothing here persists past a refresh. ===== -->
+<script>
+(function(){
+  function uid(){ return 'off-'+Math.random().toString(36).slice(2,10); }
+  function iso(offsetMs){ return new Date(Date.now()+offsetMs).toISOString(); }
+
+  var MOCK_PROSPECTS=[
+    {id:'p1',name:'jordan kealoha',phone:'8085550142',pipeline_stage:'1. New Lead',deal_value:0,last_contact_at:null,priority_score:82,priority_reason:'Filled out the Epic Life quiz — high intent',created_at:iso(-3*3600e3),lead_entered_at:iso(-3*3600e3)},
+    {id:'p2',name:'amara chen',phone:'5035550177',pipeline_stage:'1. New Lead',deal_value:0,last_contact_at:null,priority_score:65,priority_reason:'Downloaded the guide',created_at:iso(-26*3600e3),lead_entered_at:iso(-26*3600e3)},
+    {id:'p3',name:'tevita fifita',phone:'8085550198',pipeline_stage:'1. New Lead',deal_value:0,last_contact_at:null,priority_score:74,priority_reason:'Referred by a member',created_at:iso(-6*3600e3),lead_entered_at:iso(-6*3600e3)},
+    {id:'p4',name:'priya nair',phone:'4155550163',pipeline_stage:'2. Contacted - Need Call back',deal_value:0,last_contact_at:iso(-24*3600e3),priority_score:55,priority_reason:'Asked to call back after 5pm',created_at:iso(-3*86400e3),lead_entered_at:iso(-3*86400e3)},
+    {id:'p5',name:'malia kahale',phone:'8085550121',pipeline_stage:'4 Discovery Call - No Show',deal_value:0,last_contact_at:iso(-2*86400e3),priority_score:48,priority_reason:'No-showed the Discovery Call',created_at:iso(-5*86400e3),lead_entered_at:iso(-5*86400e3)},
+    {id:'p6',name:'diego ramirez',phone:'7025550188',pipeline_stage:'6. Whale - No Show',deal_value:0,last_contact_at:iso(-3*86400e3),priority_score:70,priority_reason:'$50K/mo business — no-showed, high value',created_at:iso(-4*86400e3),lead_entered_at:iso(-4*86400e3)}
+  ];
+
+  var MOCK_CONTENT=[
+    {id:uid(),step:1,category:'hook',title:'Hook: Have you seen this?',body:'Hey {name} — random q, have you seen this before? 👀',media_url:'https://teamlife.ai/webinar-preview.png',follow_up:{yes:"Oh nice — so you already know a bit about it. What stuck out to you?",no:"Ha, all good — that's exactly why I sent it. Takes 2 min, wanna see why it caught my eye?",curious:"Right?? Most people react the same way. Let me send you the quick version."},active:true,sort_order:1},
+    {id:uid(),step:1,category:'hook',title:'Hook: Heard of OPM?',body:"Quick one — you ever heard of OPM (using other people's money to grow instead of your own)? {name}",media_url:null,follow_up:{yes:"Then you'll get this fast — it's basically that, built for business owners like you.",no:"It's one of those things once you see it you can't unsee it. Got 90 seconds?",curious:"Totally fair reaction — let me show you instead of explain it."},active:true,sort_order:2},
+    {id:uid(),step:1,category:'hook',title:'Hook: Velocity/infinite banking?',body:'Hey {name} — are you familiar with velocity banking or infinite banking at all?',media_url:null,follow_up:{yes:"Nice, then this'll click quick — we use a version of that inside EPIC.",no:"No worries, most people haven't — it's not something banks advertise lol.",curious:"Good instinct to be curious — here's the short version."},active:true,sort_order:3},
+    {id:uid(),step:2,category:'story',title:'Personal experience — saved text',body:"Not gonna lie, I was skeptical too at first. But once I actually restructured how my business used credit instead of just my cash, it changed how fast I could move. Wish I'd found this years earlier tbh.",media_url:null,follow_up:null,active:true,sort_order:1},
+    {id:uid(),step:2,category:'testimonial',title:'Member testimonial — pull from testimonial library',body:'"I was drowning in debt payments before EPIC. 8 months later I\'ve got real breathing room and I actually understand my numbers now." — replace with a real member quote from the testimonial content area.',media_url:null,follow_up:null,active:true,sort_order:2},
+    {id:uid(),step:3,category:'vsl',title:'First VSL link',body:"Here's that quick video I mentioned — like 8 min, walks through exactly how it works: {link}",media_url:'https://teamlife.ai/vsl-1',follow_up:null,active:true,sort_order:1},
+    {id:uid(),step:4,category:'product_video',title:'Product overview video',body:"Here's a quick look at exactly what's inside EPIC LIFE and how it all fits together: {link}",media_url:'https://teamlife.ai/videos/product',follow_up:null,active:true,sort_order:1},
+    {id:uid(),step:4,category:'tech_video',title:'How the technology works',body:'Curious how the actual mechanics work behind the scenes? This one breaks it down: {link}',media_url:'https://teamlife.ai/videos/tech',follow_up:null,active:true,sort_order:2},
+    {id:uid(),step:4,category:'comp_video',title:'Compensation / earning potential video',body:"A lot of people ask about this part — here's exactly how the numbers work: {link}",media_url:'https://teamlife.ai/videos/compensation',follow_up:null,active:true,sort_order:3},
+    {id:uid(),step:4,category:'education',title:'Education content',body:'This one\'s more the "why" behind the whole approach — good if you like understanding the reasoning: {link}',media_url:'https://teamlife.ai/education',follow_up:null,active:true,sort_order:4},
+    {id:uid(),step:5,category:'landing_invite',title:'Invite to landing page + AI chat',body:"Take a look at our full page when you get a sec — there's actually an AI on there you can ask anything, no pressure: {link}",media_url:'https://www.teamlifeacademy.com',follow_up:null,active:true,sort_order:1},
+    {id:uid(),step:6,category:'booking_ask',title:'Ask for the call — 3-way / intro script',body:"Honestly at this point I think you should talk to my friend on our team — he goes deeper on this stuff than I can over text. Let's hop on a quick call together, 3-way or Zoom, so you can ask him anything. I've got a couple more questions for you too. What's your week look like?",media_url:null,follow_up:null,active:true,sort_order:1},
+    {id:uid(),step:7,category:'webinar_invite',title:'Invite to next webinar/event',body:"Hey {name} — we've got our next live session coming up, would love to have you on it (or come check us out in person). Want me to send you the details?",media_url:'https://teamlifeacademy.com/webinar',follow_up:null,active:true,sort_order:1}
+  ];
+
+  var DB={
+    prospects: MOCK_PROSPECTS,
+    setter_content: MOCK_CONTENT,
+    setter_roadmap_state: [],
+    setter_roadmap_events: []
+  };
+
+  function eqVal(filters,field){ var f=filters.filter(function(x){return x.m==='eq'&&x.a[0]===field;})[0]; return f?f.a[1]:undefined; }
+
+  function runMock(table,filters,terminal){
+    if(terminal){
+      if(table==='setter_content'){
+        if(terminal.op==='insert'){ var row=Object.assign({id:uid(),active:true,sort_order:0,created_at:iso(0),updated_at:iso(0)},terminal.payload); DB.setter_content.push(row); return {data:[row],error:null}; }
+        if(terminal.op==='update'){ var id=eqVal(filters,'id'); var r=DB.setter_content.filter(function(x){return x.id===id;})[0]; if(r) Object.assign(r,terminal.payload); return {data:r?[r]:[],error:null}; }
+      }
+      if(table==='setter_roadmap_state' && terminal.op==='upsert'){
+        var pid=terminal.payload.prospect_id;
+        var row=DB.setter_roadmap_state.filter(function(x){return x.prospect_id===pid;})[0];
+        if(row) Object.assign(row,terminal.payload); else DB.setter_roadmap_state.push(Object.assign({},terminal.payload));
+        return {data:null,error:null};
+      }
+      if(table==='setter_roadmap_events' && terminal.op==='insert'){
+        var row2=Object.assign({id:uid(),created_at:iso(0)},terminal.payload); DB.setter_roadmap_events.push(row2); return {data:[row2],error:null};
+      }
+      return {data:null,error:null}; // follow_ups/call_logs insert+update: accepted, not persisted (not needed offline)
+    }
+    if(table==='prospects') return {data:DB.prospects,error:null};
+    if(table==='follow_ups') return {data:[],error:null};
+    if(table==='bookings') return {data:[],error:null};
+    if(table==='profiles') return {data:{role:'owner'},error:null}; // offline demo always shows owner-only UI too
+    if(table==='setter_content'){
+      var activeOnly=filters.some(function(f){return f.m==='eq'&&f.a[0]==='active'&&f.a[1]===true;});
+      var rows=DB.setter_content.filter(function(r){return activeOnly? r.active!==false : true;});
+      rows=rows.slice().sort(function(a,b){ return (a.step-b.step)||((a.sort_order||0)-(b.sort_order||0)); });
+      return {data:rows,error:null};
+    }
+    if(table==='setter_roadmap_state') return {data:DB.setter_roadmap_state,error:null};
+    if(table==='setter_roadmap_events'){
+      var pid2=eqVal(filters,'prospect_id');
+      var rows2=DB.setter_roadmap_events.filter(function(r){return r.prospect_id===pid2;});
+      rows2=rows2.slice().sort(function(a,b){ return new Date(b.created_at)-new Date(a.created_at); });
+      return {data:rows2.slice(0,30),error:null};
+    }
+    return {data:[],error:null};
+  }
+
+  function fromTable(table){
+    var filters=[], terminal=null;
+    var obj={};
+    ['select','eq','in','not','order','limit','single','match'].forEach(function(m){
+      obj[m]=function(){ filters.push({m:m,a:Array.prototype.slice.call(arguments)}); return obj; };
+    });
+    obj.insert=function(payload){ terminal={op:'insert',payload:payload}; return obj; };
+    obj.update=function(payload){ terminal={op:'update',payload:payload}; return obj; };
+    obj.upsert=function(payload){ terminal={op:'upsert',payload:payload}; return obj; };
+    obj.then=function(resolve){ resolve(runMock(table,filters,terminal)); return obj; };
+    obj.catch=function(){ return obj; };
+    return obj;
+  }
+
+  function fakeSlots(){
+    var out=[];
+    for(var d=1; d<=4; d++){
+      [20,23,1].forEach(function(hUTC){
+        var dt=new Date(Date.now()+d*86400000);
+        dt.setUTCHours(hUTC,0,0,0);
+        out.push(dt.toISOString());
+      });
+    }
+    return out;
+  }
+
+  window.EPIC_SB={
+    auth:{
+      getSession:function(){ return Promise.resolve({data:{session:{user:{id:'offline-demo-user'}}}}); },
+      onAuthStateChange:function(){},
+      signOut:function(){ return Promise.resolve(); }
+    },
+    from:fromTable,
+    functions:{
+      invoke:function(name,opts){
+        if(name==='calendly-availability') return Promise.resolve({data:{ok:true,slots:fakeSlots()},error:null});
+        if(name==='calendly-book'){
+          var body=(opts&&opts.body)||{};
+          var qualified=!!(body.intent && body.bant && body.bant.budget && body.bant.authority);
+          return Promise.resolve({data:{ok:true,booking_id:uid(),qualified:qualified},error:null});
+        }
+        if(name==='calendly-cancel') return Promise.resolve({data:{ok:true},error:null});
+        return Promise.resolve({data:null,error:{message:'not mocked: '+name}});
+      }
+    }
+  };
+})();
+</script>
+<div class="wrap">
+  <a class="back" href="../">← EPIC Suite</a>
+  <header>
+    <div class="brand"><div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><h1>🎯 EPIC Setter</h1><span id="ver">v…</span></div><div class="sub">Book qualified appointments for the closers</div></div>
+    <div class="stats">
+      <div class="stat"><b id="s-dials">0</b><span>dials</span></div>
+      <div class="stat"><b id="s-conv" style="color:var(--gold)">0</b><span>convos</span></div>
+      <div class="stat"><b id="s-set" style="color:var(--accent)">0</b><span>sets</span></div>
+      <div class="stat"><b id="s-due" style="color:#CB7C2E">0</b><span>due</span></div>
+      <div class="stat"><b id="s-queue">—</b><span>queue</span></div>
+    </div>
+  </header>
+
+  <div class="grid">
+    <div>
+      <div id="tabRow" class="tabrow"></div>
+      <div class="qhead"><span class="m" id="qCount">—</span></div>
+      <div id="queueList"></div>
+    </div>
+
+    <div>
+      <div class="panel">
+        <div class="pd-head">
+          <div class="avatar" id="pAvatar">MB</div>
+          <div style="flex:1"><div class="nm" id="pName">Marcus Bell</div><div class="psub" id="pSub">Bell HVAC · Owner · 📍 Georgia</div></div>
+          <span class="pill" id="pSrc">New lead</span>
+        </div>
+        <div class="callinfo"><span>📞 <b id="pPhone">(404) 555-0119</b></span><span>🕒 <span id="pWhen">form fill 2h ago</span></span></div>
+      </div>
+
+      <div class="panel" style="padding:9px 13px">
+        <div class="modeToggle">
+          <button type="button" class="modebtn active" id="modeCallBtn">☎️ Call &amp; Book</button>
+          <button type="button" class="modebtn" id="modeTextBtn">💬 Text Roadmap</button>
+        </div>
+      </div>
+
+      <div id="callModePanels">
+      <div class="panel">
+        <div class="lbl">🗣️ Setter talk-track</div>
+        <div class="say" id="sayLine">"Hey Marcus — you filled out our form about growing the business and protecting what you've built. I set up a quick 20-min strategy call with one of our closers to walk you through it. I've got a couple times this week — what works better?"</div>
+      </div>
+
+      <div class="panel">
+        <div class="lbl">✅ BANT qualify · Budget + Authority are required for a booking to count</div>
+        <div class="chips" id="qualChips">
+          <span class="chip" data-q="budget">💰 Budget · affords $500 + $300/mo</span>
+          <span class="chip" data-q="authority">👤 Authority · decision-maker (or partner joins)</span>
+          <span class="chip" data-q="need">🎯 Need · real problem EPIC solves</span>
+          <span class="chip" data-q="timeline">⏰ Timeline · ready to start soon</span>
+        </div>
+        <label id="intentWrap" style="display:flex;align-items:center;gap:8px;margin:11px 0 0;font-size:.82rem;color:var(--text);cursor:pointer;font-weight:600"><input type="checkbox" id="intentChk" style="width:16px;height:16px"> ✅ Intent — prospect <b>confirmed the slot</b> (accepted the time)</label>
+        <div class="fitbar" id="fitBar">Tap what you hear. Budget + Authority are required to qualify.</div>
+      </div>
+
+      <div class="panel">
+        <div class="lbl">📅 Book the real EPIC LIFE Strategy Session — live on Bruce's calendar</div>
+        <div id="bookedState" style="display:none">
+          <div class="cstatus ok" id="bookedWhen" style="margin-bottom:9px"></div>
+          <div style="display:flex;gap:8px">
+            <button class="btn" id="cancelBookBtn" style="background:var(--warning-bg);color:var(--warning);flex:1">❌ Cancel</button>
+            <button class="btn" id="rescheduleBookBtn" style="flex:1">🔁 Reschedule</button>
+          </div>
+        </div>
+        <div class="book" id="bookPicker">
+          <div>
+            <div style="font-size:.72rem;color:var(--text2);margin-bottom:6px" id="calAvailNote">Loading real availability…</div>
+            <div class="cal-dates" id="calDates"></div>
+            <div class="cal-times" id="calTimes"></div>
+          </div>
+          <div>
+            <div style="font-size:.72rem;color:var(--text2);margin-bottom:6px">Appointment</div>
+            <div id="bookStatus" class="cstatus">Pick a day and time, then confirm.</div>
+            <button class="btn" id="confirmBookBtn" style="display:none;width:100%;margin-top:9px">✅ Confirm real booking</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="lbl">Outcome <span style="text-transform:none;letter-spacing:0;color:var(--muted)">· press 1–4, ↵ log &amp; next</span></div>
+        <div class="disp" id="disp">
+          <div class="opt" data-o="set"><kbd>1</kbd> ✅ Appointment set</div>
+          <div class="opt" data-o="callback"><kbd>2</kbd> 🔁 Callback</div>
+          <div class="opt" data-o="nofit"><kbd>3</kbd> 🙅 Not a fit</div>
+          <div class="opt" data-o="noans"><kbd>4</kbd> 📩 No answer</div>
+          <button class="btn" id="nextBtn">Log &amp; Next ↵</button>
+        </div>
+      </div>
+      </div>
+
+      <div id="textModePanels" style="display:none">
+        <div class="panel" id="rmStepperPanel">
+          <div class="lbl">💬 Text engagement roadmap <span id="rmOwnerWrap" style="display:none;float:right;text-transform:none;letter-spacing:0"><button type="button" class="btn" id="rmManageBtn" style="margin:0;padding:5px 10px;font-size:.72rem">⚙️ Manage content</button></span></div>
+          <div class="rm-stepper" id="rmStepper"></div>
+          <div class="rm-stephead" id="rmStepHead"></div>
+        </div>
+        <div class="panel" id="rmContentPanel">
+          <div id="rmCards"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div id="toast" class="toast"></div>
+<script>
+const $=id=>document.getElementById(id);
+function toast(t){var e=$('toast');e.textContent=t;e.classList.add('show');setTimeout(()=>e.classList.remove('show'),1900);}
+// ── Real Sales Hub leads, split into 3 real filter tabs (2026-07-06) ──
+// Stage strings below are Sales Hub's own real pipeline-stage text, read
+// straight off live prospects data (not guessed) — sales-hub-sync writes
+// pipeline_stage verbatim from the CRM. "New leads/referrals": today this
+// tab only shows brand-new Sales Hub leads — warm referrals live in a
+// separate referrals/deals table that isn't joined into this queue yet
+// (a real gap, not faked here as if it were covered).
+const TABS=[
+ {key:'new', label:'🆕 New', stages:['1. New Lead']},
+ {key:'callback', label:'☎️ Callbacks', stages:['2. Contacted - Need Call back']},
+ {key:'noshow', label:'🚫 No-shows', stages:['4 Discovery Call - No Show','6. Whale - No Show','8. 3B Report - No Show']}
+];
+const ALL_STAGES=TABS.reduce(function(a,t){return a.concat(t.stages);},[]);
+function tabFor(stage){ var t=TABS.filter(function(t){return t.stages.indexOf(stage)>-1;})[0]; return t?t.key:'new'; }
+// outcome → real call_logs.outcome + whether it opens a real follow-up
+const OUTCOME_MAP={set:'booked',callback:'connected',nofit:'not_interested',noans:'no_answer'};
+function followupDue(outcomeKey){
+  if(outcomeKey!=='callback'&&outcomeKey!=='noans') return null;
+  var d=new Date(); d.setDate(d.getDate()+1); d.setHours(9,0,0,0); return d.toISOString();
+}
+const DEMO_LEADS=[
+ {id:'marcus',ini:'MB',nm:'Marcus Bell',sub:'Demo lead — live data unavailable',src:'New lead',reason:'Form fill 2h ago',phone:'(404) 555-0119',when:'form fill 2h ago',tab:'new',due_at:null,entered_at:new Date(Date.now()-2*3600e3).toISOString(),isDemo:true},
+ {id:'sofia',ini:'SR',nm:'Sofia Reyes',sub:'Demo lead — live data unavailable',src:'Callback',reason:'Asked for a callback',phone:'(602) 555-0132',when:'contacted yesterday',tab:'callback',due_at:null,entered_at:new Date(Date.now()-86400e3).toISOString(),isDemo:true}
+];
+let ALL_LEADS=DEMO_LEADS.slice();
+let FOLLOWUPS={}; // prospect_id -> open follow_ups row {id,due_at}
+let BOOKINGS={}; // prospect_id -> active bookings row {id,slot_at,status}
+let activeTab='new', cur=0, qual={}, calDate=null, calTime=null;
+function initials(name){ var w=(name||'?').trim().split(/\s+/); return ((w[0]||'')[0]||'?').toUpperCase()+((w[1]||'')[0]||'').toUpperCase(); }
+function titleCase(name){ return (name||'Unknown').replace(/\w\S*/g,function(t){return t.charAt(0).toUpperCase()+t.slice(1).toLowerCase();}); }
+function shortStage(stage){ return (stage||'Sales Hub lead').replace(/^\d+\.?\s*/,''); }
+function formatPhone(p){ if(!p) return '—'; var d=p.replace(/\D/g,'').replace(/^1/,''); return d.length===10?'('+d.slice(0,3)+') '+d.slice(3,6)+'-'+d.slice(6):p; }
+function relTime(iso){ if(!iso) return 'no contact on file'; var days=Math.floor((Date.now()-new Date(iso).getTime())/86400000);
+  if(days<0) return 'just now'; if(days===0) return 'today'; if(days===1) return '1 day ago'; if(days<30) return days+' days ago';
+  var mo=Math.floor(days/30); return mo+(mo===1?' month ago':' months ago'); }
+function dueLabel(iso){ if(!iso) return null; var ms=new Date(iso).getTime()-Date.now();
+  if(ms<=0) return '🔴 overdue'; var days=Math.ceil(ms/86400000); return days<=1?'🟡 due today':'📅 due in '+days+'d'; }
+async function loadQueue(){
+  try{
+    if(!window.EPIC_SB) throw new Error('Not signed in yet');
+    // 2026-07-07 fix: with real volume now ~1,000+ across New/Callback/No-show,
+    // a 300-row cap ordered by row-insert time was silently truncating the
+    // NEWEST real leads before they ever reached a tab (they synced in fine,
+    // they just never made it past the limit). Order by real lead recency so
+    // anything cut by the cap is the least-recent, not the most, and raise the
+    // cap comfortably above current real total.
+    var res=await window.EPIC_SB.from('prospects')
+      .select('id,name,phone,pipeline_stage,deal_value,last_contact_at,priority_score,priority_reason,created_at,lead_entered_at')
+      .in('pipeline_stage',ALL_STAGES)
+      .order('priority_score',{ascending:false,nullsFirst:false})
+      .order('lead_entered_at',{ascending:false,nullsFirst:false})
+      .order('created_at',{ascending:true})
+      .limit(1500);
+    if(res.error) throw new Error(res.error.message);
+    var rows=res.data||[];
+    var fu=await window.EPIC_SB.from('follow_ups').select('id,prospect_id,due_at').eq('done',false);
+    FOLLOWUPS={};
+    if(!fu.error) (fu.data||[]).forEach(function(f){
+      var ex=FOLLOWUPS[f.prospect_id];
+      if(!ex||new Date(f.due_at||0)<new Date(ex.due_at||0)) FOLLOWUPS[f.prospect_id]=f;
+    });
+    // Real bookings (2026-07-07): so a booked lead shows its real appointment
+    // + Cancel/Reschedule instead of the picker, on this load and any future one.
+    var bk=await window.EPIC_SB.from('bookings').select('id,prospect_id,slot_at,status').not('prospect_id','is',null).not('status','in','(void,no_show,disqualified)');
+    BOOKINGS={};
+    if(!bk.error) (bk.data||[]).forEach(function(b){ BOOKINGS[b.prospect_id]=b; });
+    if(rows.length===0){ ALL_LEADS=DEMO_LEADS; toast('No live Sales Hub leads in queue — showing demo'); }
+    else { ALL_LEADS=rows.map(function(r){ var nm=titleCase(r.name); var f=FOLLOWUPS[r.id];
+      var entered=r.lead_entered_at||r.created_at; // real CRM entry date once synced; falls back until a re-sync backfills it
+      return {
+      id:r.id, ini:initials(nm), nm:nm,
+      sub:r.priority_reason||('Sales Hub · '+shortStage(r.pipeline_stage)),
+      src:shortStage(r.pipeline_stage), reason:r.priority_reason||shortStage(r.pipeline_stage),
+      phone:formatPhone(r.phone), when:relTime(r.last_contact_at),
+      tab:tabFor(r.pipeline_stage), due_at:f?f.due_at:null, entered_at:entered, isDemo:false
+    };}); }
+  }catch(e){ ALL_LEADS=DEMO_LEADS; toast('Could not load live leads — showing demo'); console.error('loadQueue',e); }
+  renderTabs(); setTab(activeTab);
+}
+window.onEpicAuthed=function(){ loadQueue(); loadAvailability(); if(window.RM_init) RM_init(); };
+function currentLeads(){
+  var arr=ALL_LEADS.filter(function(l){return l.tab===activeTab;});
+  if(activeTab==='new'){
+    // New tab is always strict entry-order (newest lead first), automatically —
+    // based on when the lead actually entered the CRM (lead_entered_at), not
+    // AI priority — so a lead that's been sitting never gets buried under one
+    // that just scored higher.
+    arr.sort(function(a,b){ return new Date(b.entered_at||0)-new Date(a.entered_at||0); });
+  } else if(activeTab==='callback'||activeTab==='noshow'){
+    arr.sort(function(a,b){
+      var ad=a.due_at?new Date(a.due_at).getTime():Infinity, bd=b.due_at?new Date(b.due_at).getTime():Infinity;
+      return ad-bd;
+    });
+  }
+  return arr;
+}
+function renderTabs(){
+  var box=$('tabRow'); if(!box) return;
+  var now=Date.now();
+  box.innerHTML=TABS.map(function(t){
+    var members=ALL_LEADS.filter(function(l){return l.tab===t.key;});
+    var due=members.filter(function(l){return l.due_at&&new Date(l.due_at).getTime()<=now;}).length;
+    return '<button class="tabbtn'+(t.key===activeTab?' active':'')+'" data-t="'+t.key+'">'+
+      '<span>'+t.label+'</span><span><span class="tabn">'+members.length+'</span>'+(due?' <span class="tabdue">'+due+' due</span>':'')+'</span></button>';
+  }).join('');
+  box.querySelectorAll('.tabbtn').forEach(function(b){ b.onclick=function(){ setTab(b.getAttribute('data-t')); }; });
+}
+function setTab(key){
+  activeTab=key; cur=0; renderTabs(); renderQueue(); selectLead();
+  var now=Date.now();
+  $('s-due').textContent=ALL_LEADS.filter(function(l){return l.due_at&&new Date(l.due_at).getTime()<=now;}).length;
+}
+function renderQueue(){
+  var LEADS=currentLeads();
+  $('queueList').innerHTML=LEADS.map(function(l,i){
+    var dl=dueLabel(l.due_at);
+    var extra=activeTab==='new'?(' · entered '+relTime(l.entered_at)):(dl?' · '+dl:'');
+    return '<div class="qcard'+(i===cur?' active':'')+'" data-i="'+i+'"><div class="qbody"><div class="qname">'+l.nm+(window.RM_stepBadge?RM_stepBadge(l.id):'')+'</div><div class="qreason">'+l.reason+extra+'</div></div><span class="qsrc">'+l.src+'</span></div>';
+  }).join('');
+  document.querySelectorAll('.qcard').forEach(c=>c.onclick=()=>{cur=+c.dataset.i;selectLead();});
+  $('qCount').textContent=LEADS.length+' to work';
+  $('s-queue').textContent=LEADS.length;
+}
+function selectLead(){
+  var LEADS=currentLeads();
+  if(LEADS.length===0){ $('pAvatar').textContent='—'; $('pName').textContent='Queue empty'; $('pSub').textContent='Nothing in this list right now — nice work.'; $('pSrc').textContent=''; $('pPhone').textContent='—'; $('pWhen').textContent=''; return; }
+  var l=LEADS[cur]; $('pAvatar').textContent=l.ini; $('pName').textContent=l.nm; $('pSub').textContent=l.sub;
+  $('pSrc').textContent=l.src; $('pPhone').textContent=l.phone; $('pWhen').textContent=l.when;
+  qual={}; document.querySelectorAll('#qualChips .chip').forEach(c=>c.classList.remove('sel'));
+  if($('intentChk'))$('intentChk').checked=false;
+  updateFit(); document.querySelectorAll('.opt').forEach(o=>o.classList.remove('sel'));
+  calDate=null; calTime=null; calBooked=false; renderDates();
+  $('confirmBookBtn').style.display='none'; $('bookStatus').className='cstatus'; $('bookStatus').textContent='Pick a day and time, then confirm.';
+  document.querySelectorAll('.qcard').forEach((c,i)=>c.classList.toggle('active',i===cur));
+  renderBookedState(l);
+  if(window.RM_onLeadSelected) RM_onLeadSelected(l);
+}
+// ── See/cancel/reschedule a real booking (2026-07-07) ──
+function renderBookedState(lead){
+  var b=BOOKINGS[lead.id];
+  if(b){
+    $('bookedState').style.display=''; $('bookPicker').style.display='none';
+    $('bookedWhen').innerHTML='✅ <b>Booked</b> — '+new Date(b.slot_at).toLocaleString('en-US',{timeZone:'Pacific/Honolulu',weekday:'short',month:'numeric',day:'numeric',hour:'numeric',minute:'2-digit'})+' HST';
+  } else {
+    $('bookedState').style.display='none'; $('bookPicker').style.display='';
+  }
+}
+async function cancelCurrentBooking(reschedule){
+  var LEADS=currentLeads(), lead=LEADS[cur]; if(!lead) return;
+  var b=BOOKINGS[lead.id]; if(!b) return;
+  if(!reschedule && !confirm('Cancel this real appointment on Calendly?')) return;
+  var btn=reschedule?$('rescheduleBookBtn'):$('cancelBookBtn'); btn.disabled=true; btn.textContent=reschedule?'Canceling…':'Canceling…';
+  try{
+    var r=await window.EPIC_SB.functions.invoke('calendly-cancel',{body:{booking_id:b.id}});
+    if(r.error||!r.data||!r.data.ok){
+      var msg=(r.data&&r.data.error)||null;
+      if(!msg&&r.error&&r.error.context&&typeof r.error.context.json==='function'){ try{ var body=await r.error.context.json(); msg=body&&(body.error||body.message);}catch(_){} }
+      throw new Error(msg||'unknown error');
+    }
+    delete BOOKINGS[lead.id];
+    toast(reschedule?'Canceled — pick a new time':'✅ Appointment canceled');
+    calBooked=false; renderBookedState(lead);
+    if(reschedule){ calDate=null; calTime=null; renderDates(); }
+  }catch(e){ toast('Could not cancel — '+e.message); console.error('cancelCurrentBooking',e); }
+  btn.disabled=false; btn.textContent=reschedule?'🔁 Reschedule':'❌ Cancel';
+}
+$('cancelBookBtn').onclick=function(){ cancelCurrentBooking(false); };
+$('rescheduleBookBtn').onclick=function(){ cancelCurrentBooking(true); };
+// ── Real tracking: every logged outcome writes a real call_logs row; a
+// callback or no-answer also opens a real follow_ups row (due tomorrow
+// 9am by default) so it resurfaces here instead of silently vanishing.
+// Writable by any authenticated rep (RLS: rep_id = auth.uid()), not just
+// the owner — this works the same way once real BDR accounts exist.
+async function persistOutcome(lead,outcomeKey){
+  if(!window.EPIC_SB||lead.isDemo) return;
+  try{
+    var sess=(await window.EPIC_SB.auth.getSession()).data.session;
+    if(!sess) return;
+    var me=sess.user.id;
+    await window.EPIC_SB.from('call_logs').insert({prospect_id:lead.id, rep_id:me, outcome:OUTCOME_MAP[outcomeKey]||'connected'});
+    var open=FOLLOWUPS[lead.id];
+    if(open) await window.EPIC_SB.from('follow_ups').update({done:true}).eq('id',open.id);
+    var due=followupDue(outcomeKey);
+    if(due) await window.EPIC_SB.from('follow_ups').insert({prospect_id:lead.id, rep_id:me, due_at:due, action:outcomeKey==='noans'?'Retry — no answer':'Callback requested'});
+  }catch(e){ console.error('persistOutcome',e); toast('⚠️ Logged locally — could not save to the real record'); }
+}
+function isQualified(){ return !!(qual.budget && qual.authority && (qual.need||qual.timeline)); }
+function hasIntent(){ return !!($('intentChk')&&$('intentChk').checked); }
+function updateFit(){
+  var el=$('fitBar');
+  if(!qual.budget||!qual.authority){ el.className='fitbar fit-no'; el.textContent='🔴 Not qualified — Budget + Authority are required before a booking counts.'; }
+  else if(!isQualified()){ el.className='fitbar fit-mid'; el.textContent='🟡 Almost — add Need or Timeline to clear the BANT bar.'; }
+  else if(!hasIntent()){ el.className='fitbar fit-mid'; el.textContent='🟡 BANT met — now confirm intent (prospect accepts the slot) for a qualified booking.'; }
+  else { el.className='fitbar fit-hot'; el.textContent='🟢 Qualified booking — BANT met + intent confirmed. Book it; the closer verifies live on the call.'; }
+}
+document.querySelectorAll('#qualChips .chip').forEach(c=>c.onclick=()=>{ var q=c.dataset.q; qual[q]=!qual[q]; c.classList.toggle('sel',qual[q]); updateFit(); if(calTime&&!calBooked)armConfirm(); });
+if($('intentChk'))$('intentChk').onchange=function(){ updateFit(); if(calTime&&!calBooked)armConfirm(); };
+// ── Real Calendly booking (2026-07-06): replaces the old fake closer/date/time
+// grid. Setter books the real "EPIC LIFE Strategy Session" slot (Bruce's
+// Calendly) live —
+// a real Calendly invitee gets created, a real `bookings` row gets written.
+// No auto-book on click anymore (it now has a real side effect — a real
+// calendar hold + a real email to the prospect) — picking a slot just arms
+// the Confirm button; booking only fires on an explicit click.
+let AVAIL_SLOTS=[], calBooked=false;
+async function loadAvailability(){
+  $('calAvailNote').textContent='Loading real availability…';
+  try{
+    var r=await window.EPIC_SB.functions.invoke('calendly-availability',{body:{}});
+    if(r.error||!r.data||!r.data.ok) throw new Error((r.data&&r.data.error)||r.error||'unknown error');
+    AVAIL_SLOTS=r.data.slots||[];
+    $('calAvailNote').textContent=AVAIL_SLOTS.length?'Pick a real open slot on Bruce\'s calendar:':'No real availability found in the next few days.';
+  }catch(e){ AVAIL_SLOTS=[]; $('calAvailNote').textContent='⚠️ Could not load real availability — '+e.message; console.error('loadAvailability',e); }
+  renderDates();
+}
+function slotsByDay(){
+  var by={};
+  AVAIL_SLOTS.forEach(function(iso){
+    var d=new Date(iso);
+    var key=d.toLocaleDateString('en-US',{timeZone:'Pacific/Honolulu',weekday:'short',month:'numeric',day:'numeric'});
+    (by[key]=by[key]||[]).push(iso);
+  });
+  return by;
+}
+function renderDates(){
+  var box=$('calDates'), by=slotsByDay(), days=Object.keys(by);
+  if(!days.length){ box.innerHTML=''; $('calTimes').innerHTML=''; return; }
+  box.innerHTML=days.map(function(k,i){
+    var parts=k.replace(',','').split(' '); // en-US locale format is "Tue, 7/7"
+    return '<button class="cal-date'+(i===0?' sel':'')+'" data-lbl="'+k+'"><span class="dow">'+parts[0]+'</span>'+(parts[1]||'')+'</button>';
+  }).join('');
+  box.querySelectorAll('.cal-date').forEach(b=>b.onclick=()=>{box.querySelectorAll('.cal-date').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');calDate=b.dataset.lbl;renderTimes();});
+  calDate=days[0]; renderTimes();
+}
+function renderTimes(){
+  var box=$('calTimes'), by=slotsByDay(), slots=by[calDate]||[];
+  box.innerHTML=slots.map(function(iso){
+    var label=new Date(iso).toLocaleTimeString('en-US',{timeZone:'Pacific/Honolulu',hour:'numeric',minute:'2-digit'});
+    return '<button class="cal-time" data-iso="'+iso+'">'+label+'</button>';
+  }).join('');
+  box.querySelectorAll('.cal-time').forEach(b=>b.onclick=()=>{
+    box.querySelectorAll('.cal-time').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');
+    calTime=b.getAttribute('data-iso'); armConfirm();
+  });
+}
+function armConfirm(){
+  if(!calTime||calBooked) return;
+  var ok=isQualified()&&hasIntent();
+  $('bookStatus').className='cstatus';
+  $('bookStatus').textContent='Ready to book '+calDate+' at the selected time — '+(ok?'🟢 qualified (BANT + intent met)':'🟡 not yet qualified — you can still book, but no BDR commission until it qualifies.');
+  $('confirmBookBtn').style.display='';
+}
+async function confirmBooking(){
+  var LEADS=currentLeads(), lead=LEADS[cur];
+  if(!lead||!calTime) return;
+  if(lead.isDemo){ toast('This is a demo lead — real booking needs a real Sales Hub lead.'); return; }
+  var btn=$('confirmBookBtn'); btn.disabled=true; btn.textContent='Booking on Calendly…';
+  try{
+    var r=await window.EPIC_SB.functions.invoke('calendly-book',{body:{prospect_id:lead.id, start_time:calTime, bant:qual, intent:hasIntent()}});
+    if(r.error||!r.data||!r.data.ok){
+      // supabase-js only gives a generic "non-2xx" message on r.error — the
+      // real reason is in the failed response body, reachable via r.error.context.
+      var msg=(r.data&&r.data.error)||null;
+      if(!msg&&r.error&&r.error.context&&typeof r.error.context.json==='function'){
+        try{ var body=await r.error.context.json(); msg=body&&(body.error||body.message); }catch(_){}
+      }
+      throw new Error(msg||(r.error&&r.error.message)||'unknown error');
+    }
+    calBooked=true; btn.style.display='none';
+    BOOKINGS[lead.id]={id:r.data.booking_id, slot_at:calTime, status:r.data.qualified?'qualified':'booked'};
+    renderBookedState(lead);
+    document.querySelectorAll('.opt').forEach(o=>o.classList.toggle('sel',o.dataset.o==='set'));
+    toast('✅ Real booking confirmed on Calendly'+(r.data.qualified?' — qualified 🟢':''));
+  }catch(e){
+    $('bookStatus').className='cstatus'; $('bookStatus').textContent='❌ Booking failed — '+e.message;
+    toast('Could not book — see status');
+    console.error('confirmBooking',e);
+  }
+  btn.disabled=false; if(!calBooked) btn.textContent='✅ Confirm real booking';
+}
+$('confirmBookBtn').onclick=confirmBooking;
+document.querySelectorAll('.opt').forEach(o=>o.onclick=()=>{document.querySelectorAll('.opt').forEach(x=>x.classList.remove('sel'));o.classList.add('sel');});
+function bump(id){$(id).textContent=+$(id).textContent+1;}
+function logNext(){
+  var sel=document.querySelector('.opt.sel'); if(!sel){toast('Pick an outcome (1–4)');return;}
+  var LEADS=currentLeads(), lead=LEADS[cur];
+  bump('s-dials'); if(sel.dataset.o!=='noans')bump('s-conv'); if(sel.dataset.o==='set')bump('s-set');
+  if(lead){
+    persistOutcome(lead, sel.dataset.o);
+    var idx=ALL_LEADS.indexOf(lead); if(idx>-1) ALL_LEADS.splice(idx,1);
+  }
+  cur=0; renderTabs(); renderQueue(); selectLead(); toast('Logged ✓ · next lead');
+}
+$('nextBtn').onclick=logNext;
+document.addEventListener('keydown',e=>{ if(/INPUT|TEXTAREA/.test((document.activeElement||{}).tagName))return;
+  var m={'1':'set','2':'callback','3':'nofit','4':'noans'};
+  if(m[e.key]){var o=document.querySelector('.opt[data-o="'+m[e.key]+'"]');document.querySelectorAll('.opt').forEach(x=>x.classList.remove('sel'));o.classList.add('sel');e.preventDefault();}
+  else if(e.key==='Enter'){logNext();e.preventDefault();}
+});
+renderDates(); renderTabs(); renderQueue(); selectLead(); // loadQueue() itself fires from window.onEpicAuthed once signed in
+</script>
+
+<!-- ===== EPIC Suite: Setter Text Roadmap (2026-07-08) — SMS-based nurture
+     sequence for prospects who aren't ready for a call yet. The rep copies or
+     taps a "Text via SMS" link that opens THEIR OWN phone's native Messages
+     app pre-filled — there's no Twilio send here (the 808 A2P automation is
+     still in carrier review, see notes.md), so nothing auto-sends and nothing
+     auto-detects a reply. Every "sent" and every logged response is a real
+     row in setter_roadmap_events; setter_roadmap_state tracks each prospect's
+     current step. Content lives in setter_content (Supabase), not hardcoded,
+     so Bruce can add/edit scripts and links from the owner-only "Manage
+     content" panel below without a code deploy. ===== -->
+<script>
+(function(){
+  var $=function(id){return document.getElementById(id);};
+  var STEPS=[
+    {n:1,label:'Curiosity',desc:'Open with a pattern-interrupt question. Track what they say, get the next line.'},
+    {n:2,label:'Story',desc:'Share a personal story or a member testimonial — copy/paste ready.'},
+    {n:3,label:'First VSL',desc:'Send the first video. Once they watch + respond, move to Step 4.'},
+    {n:4,label:'Go deeper',desc:'Product, tech, compensation, or education content — pick the one that fits what they asked.'},
+    {n:5,label:'Landing page',desc:'Invite them to browse the full page and ask our AI questions.'},
+    {n:6,label:'Ask for the call',desc:'Introduce them to a closer — 3-way call or Zoom, book it live.'},
+    {n:7,label:'Next event',desc:'Invite them to the next webinar or in-person event.'}
+  ];
+  var RESP_GENERIC=[
+    {k:'positive',l:'😊 Positive / curious'},
+    {k:'watched',l:'👀 Watched, quiet'},
+    {k:'none',l:'😐 No response yet'},
+    {k:'negative',l:'🙅 Not interested'}
+  ];
+  var STEP_CATS={1:['hook'],2:['story','testimonial'],3:['vsl'],4:['product_video','tech_video','comp_video','education'],5:['landing_invite'],6:['booking_ask'],7:['webinar_invite']};
+  var CAT_LABEL={hook:'Hook',story:'Story',testimonial:'Testimonial',vsl:'VSL',product_video:'Product video',tech_video:'Tech video',comp_video:'Comp video',education:'Education',landing_invite:'Landing invite',booking_ask:'Booking ask',webinar_invite:'Webinar invite'};
+  var CONTENT=[], STATE={}, EVENTS={}, IS_OWNER=false, mode='call', viewStep=1;
+
+  function esc(s){ return (s==null?'':String(s)).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];}); }
+  function firstName(nm){ return (nm||'there').trim().split(/\s+/)[0]; }
+  function fillTemplate(body,lead){ if(!body) return ''; return body.replace(/\{name\}/g,firstName(lead&&lead.nm)).replace(/\{link\}/g,''); }
+  function smsHref(phone,text){ var digits=(phone||'').replace(/\D/g,''); return 'sms:'+digits+'?&body='+encodeURIComponent(text); }
+  function fallbackCopy(text){
+    var ta=document.createElement('textarea'); ta.value=text; ta.style.position='fixed'; ta.style.opacity='0';
+    document.body.appendChild(ta); ta.focus(); ta.select();
+    try{ document.execCommand('copy'); }catch(e){}
+    document.body.removeChild(ta);
+  }
+  function copyText(text){
+    var done=function(){ if(typeof toast==='function') toast('📋 Copied — paste it into your messages app'); };
+    if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(text).then(done).catch(function(){fallbackCopy(text);done();}); }
+    else { fallbackCopy(text); done(); }
+  }
+
+  async function loadContent(){
+    try{ var r=await window.EPIC_SB.from('setter_content').select('*').eq('active',true).order('step').order('sort_order'); CONTENT=r.data||[]; }
+    catch(e){ CONTENT=[]; console.error('RM loadContent',e); }
+  }
+  async function loadState(){
+    try{ var r=await window.EPIC_SB.from('setter_roadmap_state').select('*'); STATE={}; (r.data||[]).forEach(function(s){ STATE[s.prospect_id]=s; }); }
+    catch(e){ STATE={}; console.error('RM loadState',e); }
+  }
+  async function loadEvents(prospectId){
+    if(EVENTS[prospectId]) return EVENTS[prospectId];
+    try{ var r=await window.EPIC_SB.from('setter_roadmap_events').select('*').eq('prospect_id',prospectId).order('created_at',{ascending:false}).limit(30); EVENTS[prospectId]=r.data||[]; }
+    catch(e){ EVENTS[prospectId]=[]; }
+    return EVENTS[prospectId];
+  }
+  async function checkOwner(){
+    try{
+      var sess=(await window.EPIC_SB.auth.getSession()).data.session;
+      if(!sess) return;
+      var r=await window.EPIC_SB.from('profiles').select('role').eq('id',sess.user.id).single();
+      IS_OWNER=!!(r.data&&r.data.role==='owner');
+      if($('rmOwnerWrap')) $('rmOwnerWrap').style.display=IS_OWNER?'':'none';
+    }catch(e){ IS_OWNER=false; }
+  }
+
+  function stepOf(prospectId){ var s=STATE[prospectId]; return s?s.current_step:1; }
+  window.RM_stepBadge=function(prospectId){
+    var st=STATE[prospectId];
+    if(!st||st.current_step<=1) return '';
+    return '<span class="rm-badge">💬 Step '+st.current_step+'</span>';
+  };
+
+  function setMode(m){
+    mode=m;
+    if($('modeCallBtn')) $('modeCallBtn').classList.toggle('active',m==='call');
+    if($('modeTextBtn')) $('modeTextBtn').classList.toggle('active',m==='text');
+    if($('callModePanels')) $('callModePanels').style.display=m==='call'?'':'none';
+    if($('textModePanels')) $('textModePanels').style.display=m==='text'?'':'none';
+  }
+  function currentLeadSafe(){ try{ var L=currentLeads(); return L[cur]; }catch(e){ return null; } }
+  if($('modeCallBtn')) $('modeCallBtn').onclick=function(){ setMode('call'); };
+  if($('modeTextBtn')) $('modeTextBtn').onclick=function(){ setMode('text'); var l=currentLeadSafe(); if(l) jumpToStep(stepOf(l.id)); };
+
+  function jumpToStep(n){ viewStep=Math.max(1,Math.min(7,n)); renderStepper(); renderCards(); }
+  function renderStepper(){
+    var box=$('rmStepper'); if(!box) return;
+    var l=currentLeadSafe(); var cur7=l?stepOf(l.id):1;
+    box.innerHTML=STEPS.map(function(s){
+      var cls='rm-step'+(s.n===viewStep?' cur':(s.n<cur7?' done':''));
+      return '<div class="'+cls+'" data-n="'+s.n+'"><span class="n">'+(s.n<cur7?'✓':s.n)+'</span>'+s.label+'</div>';
+    }).join('');
+    box.querySelectorAll('.rm-step').forEach(function(el){ el.onclick=function(){ jumpToStep(+el.getAttribute('data-n')); }; });
+    var meta=STEPS[viewStep-1];
+    if($('rmStepHead')) $('rmStepHead').innerHTML='Step '+viewStep+' of 7 · <b>'+meta.label+'</b> — '+meta.desc;
+  }
+
+  function recommendStep4(lead){
+    var evs=EVENTS[lead.id]||[];
+    var text=evs.map(function(e){return (e.note||'')+' '+(e.response_key||'');}).join(' ').toLowerCase();
+    if(/pay|earn|money|comp|income/.test(text)) return {cat:'comp_video',why:'they mentioned money/earning — showing the compensation video first'};
+    if(/how|work|tech|mechanic/.test(text)) return {cat:'tech_video',why:'they asked how it works — showing the technology video first'};
+    if(/why|believe|philosophy|reason/.test(text)) return {cat:'education',why:'they were asking "why" — showing education content first'};
+    return {cat:'product_video',why:'no strong signal yet — defaulting to the product overview'};
+  }
+
+  function renderCards(){
+    var box=$('rmCards'); if(!box) return;
+    var lead=currentLeadSafe();
+    if(!lead){ box.innerHTML='<div style="color:var(--text2);font-size:.85rem">Pick a lead from the queue.</div>'; return; }
+    paintCards(lead);
+    loadEvents(lead.id).then(function(){ if(currentLeadSafe()&&currentLeadSafe().id===lead.id){ paintCards(lead); restoreHistory(lead); } });
+  }
+  // Cards rebuild from scratch on every navigation, so anything a rep marked
+  // sent/logged earlier (still true in setter_roadmap_events) has to be
+  // replayed back onto the fresh DOM — otherwise flipping steps and coming
+  // back looks like the send/response never happened.
+  function restoreHistory(lead){
+    var evs=EVENTS[lead.id]||[];
+    var sentIds={}, respByContent={};
+    evs.forEach(function(e){
+      if(e.kind==='sent'&&e.content_id) sentIds[e.content_id]=true;
+      if(e.kind==='response'&&e.content_id&&!respByContent[e.content_id]) respByContent[e.content_id]=e; // desc order: first hit = latest
+    });
+    Object.keys(sentIds).forEach(function(cid){ var card=$('rmCard-'+cid); if(card) card.classList.add('sent'); });
+    Object.keys(respByContent).forEach(function(cid){
+      var e=respByContent[cid];
+      var content=CONTENT.filter(function(c){return c.id===cid;})[0];
+      if(!content) return;
+      if(content.step===1){
+        var wrap=document.querySelector('[data-content="'+cid+'"]');
+        if(wrap) wrap.querySelectorAll('button').forEach(function(x){x.classList.toggle('sel',x.getAttribute('data-key')===e.response_key);});
+        var line=content.follow_up&&content.follow_up[e.response_key];
+        var nextBox=$('rmNext-'+cid);
+        if(nextBox&&line){ nextBox.style.display=''; nextBox.innerHTML='🗣️ Next line: <i>"'+esc(line)+'"</i>'; }
+      } else {
+        showGenericResponseBar(lead,content.step,cid);
+        var bar=document.querySelector('#rmCard-'+cid+' .rm-resp');
+        if(bar) bar.querySelectorAll('button').forEach(function(x){x.classList.toggle('sel',x.getAttribute('data-genresp')===e.response_key);});
+      }
+    });
+  }
+
+  function cardSendRow(c,body){
+    return '<div class="btnrow"><button class="pri" data-copy="'+esc(body)+'">📋 Copy text</button>'+
+      '<a href="#" data-smslink="'+esc(body)+'">📲 Text via SMS</a>'+
+      (c.media_url?'<button data-copylink="'+esc(c.media_url)+'">🔗 Copy link</button>':'')+
+      '<button data-marksent="'+c.id+'">✅ Mark sent</button></div>';
+  }
+  function renderHookCard(c,lead){
+    var body=fillTemplate(c.body,lead);
+    var fu=c.follow_up||{};
+    var resp='<div class="rm-resp" data-content="'+c.id+'">'+Object.keys(fu).map(function(k){
+      return '<button data-hookresp="'+c.id+'" data-key="'+esc(k)+'">'+esc(k.charAt(0).toUpperCase()+k.slice(1))+'</button>';
+    }).join('')+'</div><div class="rm-next" id="rmNext-'+c.id+'" style="display:none"></div>';
+    return '<div class="rm-card" id="rmCard-'+c.id+'"><div class="t">'+esc(c.title)+'</div><div class="body">'+esc(body)+'</div>'+
+      cardSendRow(c,body)+resp+'</div>';
+  }
+  function renderGenericCard(c,lead,recommended){
+    var link=c.media_url||'';
+    var body=fillTemplate(c.body,lead)+(link?(' '+link):'');
+    return '<div class="rm-card'+(recommended?' rec':'')+'" id="rmCard-'+c.id+'">'+(recommended?'<div class="rec-badge">🤖 Recommended</div>':'')+
+      '<div class="t">'+esc(c.title)+'</div><div class="body">'+esc(body)+'</div>'+cardSendRow(c,body)+'</div>';
+  }
+
+  function paintCards(lead){
+    var box=$('rmCards'); if(!box) return;
+    var step=viewStep, html='';
+    if(step===6){
+      var ask=CONTENT.filter(function(c){return c.step===6;})[0];
+      var body=ask?fillTemplate(ask.body,lead):'Introduce them to a closer for a 3-way call or Zoom.';
+      html+='<div class="rm-card" id="rmCard-ask6"><div class="t">📞 Ask for the sale / booking</div><div class="body">'+esc(body)+'</div>'+
+        '<div class="btnrow"><button class="pri" data-copy="'+esc(body)+'">📋 Copy text</button><a href="#" data-smslink="'+esc(body)+'">📲 Text via SMS</a></div>'+
+        '<div class="btnrow" style="margin-top:8px"><button data-gotocall="1" style="background:var(--accent);color:#fff;border-color:var(--accent)">↓ Go book it (Call &amp; Book tab)</button></div></div>';
+      box.innerHTML=html; wireCardButtons(lead,step); return;
+    }
+    var list=CONTENT.filter(function(c){return c.step===step;});
+    var rec4cat=null;
+    if(step===4 && list.length){ var rec=recommendStep4(lead); rec4cat=rec.cat; html+='<div class="rm-next" style="margin-bottom:10px">🤖 <b>Recommended:</b> '+esc(rec.why)+'.</div>'; }
+    if(step===1) list.forEach(function(c){ html+=renderHookCard(c,lead); });
+    else list.forEach(function(c){ html+=renderGenericCard(c,lead,c.category===rec4cat); });
+    if(!list.length) html+='<div style="color:var(--text2);font-size:.85rem">No content added for this step yet.'+(IS_OWNER?' Tap ⚙️ Manage content above to add some.':'')+'</div>';
+    box.innerHTML=html;
+    wireCardButtons(lead,step);
+  }
+
+  function showGenericResponseBar(lead,step,contentId){
+    var card=$('rmCard-'+contentId); if(!card||card.querySelector('.rm-resp')) return;
+    var wrap=document.createElement('div'); wrap.className='rm-resp';
+    RESP_GENERIC.forEach(function(r){ var b=document.createElement('button'); b.textContent=r.l; b.setAttribute('data-genresp',r.k); wrap.appendChild(b); });
+    var note=document.createElement('input'); note.className='rm-note'; note.placeholder='Optional — what did they actually say?';
+    var nextBox=document.createElement('div'); nextBox.className='rm-next'; nextBox.style.display='none';
+    card.appendChild(wrap); card.appendChild(note); card.appendChild(nextBox);
+    wrap.querySelectorAll('button').forEach(function(b){ b.onclick=function(){
+      wrap.querySelectorAll('button').forEach(function(x){x.classList.toggle('sel',x===b);});
+      var key=b.getAttribute('data-genresp');
+      logEvent(lead,step,contentId,'response',key,note.value.trim()||null);
+      nextBox.style.display='';
+      if(key==='negative'){ nextBox.innerHTML='Stay here — try a different angle before moving on.'; }
+      else if(step>=7){ nextBox.innerHTML='🏁 That was the last step in the roadmap — keep nurturing manually from here.'; }
+      else {
+        var nextN=step+1;
+        nextBox.innerHTML='🤖 Recommended: move to Step '+nextN+' ('+STEPS[nextN-1].label+'). ';
+        var adv=document.createElement('button'); adv.textContent='Advance →'; adv.onclick=function(){ setStep(lead,nextN); };
+        nextBox.appendChild(adv);
+      }
+    }; });
+  }
+
+  function wireCardButtons(lead,step){
+    var box=$('rmCards');
+    box.querySelectorAll('[data-copy]').forEach(function(b){ b.onclick=function(){ copyText(b.getAttribute('data-copy')); }; });
+    box.querySelectorAll('[data-copylink]').forEach(function(b){ b.onclick=function(){ copyText(b.getAttribute('data-copylink')); }; });
+    box.querySelectorAll('[data-smslink]').forEach(function(a){ a.setAttribute('href',smsHref(lead.phone,a.getAttribute('data-smslink'))); });
+    box.querySelectorAll('[data-marksent]').forEach(function(b){ b.onclick=function(){
+      var cid=b.getAttribute('data-marksent');
+      logEvent(lead,step,cid,'sent',null,null);
+      var card=$('rmCard-'+cid); if(card) card.classList.add('sent');
+      if(typeof toast==='function') toast('✅ Marked sent — log their response once they reply');
+      showGenericResponseBar(lead,step,cid);
+    }; });
+    box.querySelectorAll('[data-hookresp]').forEach(function(b){ b.onclick=function(){
+      var cid=b.getAttribute('data-hookresp'), key=b.getAttribute('data-key');
+      var content=CONTENT.filter(function(c){return c.id===cid;})[0];
+      var line=content&&content.follow_up&&content.follow_up[key];
+      logEvent(lead,1,cid,'response',key,null);
+      var wrap=box.querySelector('[data-content="'+cid+'"]');
+      if(wrap) wrap.querySelectorAll('button').forEach(function(x){x.classList.toggle('sel',x===b);});
+      var nextBox=$('rmNext-'+cid);
+      if(nextBox){
+        var advance=(key!=='no');
+        nextBox.style.display='';
+        nextBox.innerHTML=(line?('🗣️ Next line: <i>"'+esc(line)+'"</i> '):'')+
+          (advance?'<button data-advance="2">Advance to Step 2 →</button>':'<span style="opacity:.8"> — try another hook or the story angle.</span>');
+        var advBtn=nextBox.querySelector('[data-advance]');
+        if(advBtn) advBtn.onclick=function(){ setStep(lead,2); };
+        if(line){
+          var cp=document.createElement('button'); cp.textContent='📋 Copy this line'; cp.style.marginLeft='8px';
+          cp.onclick=function(){ copyText(line); };
+          nextBox.appendChild(cp);
+        }
+      }
+    }; });
+    box.querySelectorAll('[data-gotocall]').forEach(function(b){ b.onclick=function(){ setMode('call'); }; });
+  }
+
+  async function logEvent(lead,step,contentId,kind,responseKey,note){
+    if(!window.EPIC_SB||lead.isDemo) return;
+    try{
+      var sess=(await window.EPIC_SB.auth.getSession()).data.session;
+      var repId=sess&&sess.user.id;
+      await window.EPIC_SB.from('setter_roadmap_events').insert({prospect_id:lead.id, rep_id:repId, step:step, content_id:contentId, kind:kind, response_key:responseKey, note:note});
+      EVENTS[lead.id]=null;
+      if(kind==='response'){
+        var st=STATE[lead.id]||{prospect_id:lead.id,current_step:1};
+        st.last_response_key=responseKey; STATE[lead.id]=st;
+        await window.EPIC_SB.from('setter_roadmap_state').upsert({prospect_id:lead.id, current_step:st.current_step, last_response_key:responseKey});
+      }
+    }catch(e){ console.error('RM logEvent',e); if(typeof toast==='function') toast('⚠️ Could not save — check your connection'); }
+  }
+  async function setStep(lead,n){
+    if(!window.EPIC_SB||lead.isDemo){ if(typeof toast==='function') toast('Demo lead — real progress needs a real lead'); return; }
+    try{
+      var sess=(await window.EPIC_SB.auth.getSession()).data.session;
+      var repId=sess&&sess.user.id;
+      await window.EPIC_SB.from('setter_roadmap_events').insert({prospect_id:lead.id, rep_id:repId, step:n, kind:'advance'});
+      await window.EPIC_SB.from('setter_roadmap_state').upsert({prospect_id:lead.id, current_step:n});
+      STATE[lead.id]=STATE[lead.id]||{prospect_id:lead.id}; STATE[lead.id].current_step=n;
+      if(typeof toast==='function') toast('➡️ Moved to Step '+n);
+      jumpToStep(n);
+      if(typeof renderQueue==='function') renderQueue();
+    }catch(e){ console.error('RM setStep',e); if(typeof toast==='function') toast('⚠️ Could not save the step change'); }
+  }
+
+  // ---- Manage content (owner-only) ----
+  function openManage(){
+    var m=document.createElement('div'); m.className='epic-modal'; m.id='rmManageModal';
+    m.innerHTML='<div class="epic-box" style="max-width:560px;max-height:86vh;overflow:auto;text-align:left">'+
+      '<div class="epicv-head"><b>⚙️ Manage Text Roadmap content</b><span class="epic-x" id="rmManageClose">✕</span></div>'+
+      '<div id="rmAddForm" style="margin:12px 0;padding:11px;border:1px solid var(--border);border-radius:8px;background:var(--bg2)">'+
+        '<div class="lbl" style="margin-bottom:6px">+ Add new</div>'+
+        '<select id="rmfStep" style="width:100%;margin-bottom:6px;padding:8px;border-radius:6px;border:1px solid var(--border);box-sizing:border-box">'+STEPS.map(function(s){return '<option value="'+s.n+'">Step '+s.n+' — '+s.label+'</option>';}).join('')+'</select>'+
+        '<select id="rmfCat" style="width:100%;margin-bottom:6px;padding:8px;border-radius:6px;border:1px solid var(--border);box-sizing:border-box"></select>'+
+        '<input id="rmfTitle" placeholder="Internal title (rep sees this in the list)" style="width:100%;margin-bottom:6px;padding:8px;border-radius:6px;border:1px solid var(--border);box-sizing:border-box">'+
+        '<textarea id="rmfBody" placeholder="SMS text — use {name} and {link} as placeholders" style="width:100%;min-height:70px;margin-bottom:6px;padding:8px;border-radius:6px;border:1px solid var(--border);box-sizing:border-box;font-family:inherit"></textarea>'+
+        '<input id="rmfLink" placeholder="Link (optional — VSL, video, page)" style="width:100%;margin-bottom:8px;padding:8px;border-radius:6px;border:1px solid var(--border);box-sizing:border-box">'+
+        '<button class="epic-go" id="rmfSave" style="width:100%;padding:10px;border:none;border-radius:8px;font-weight:800;cursor:pointer">Add content</button>'+
+      '</div>'+
+      '<div id="rmList"></div>'+
+    '</div>';
+    document.body.appendChild(m);
+    m.addEventListener('click',function(e){ if(e.target===m) closeManage(); });
+    $('rmManageClose').onclick=closeManage;
+    function refreshCats(){ var step=+$('rmfStep').value; var cats=STEP_CATS[step]||[]; $('rmfCat').innerHTML=cats.map(function(c){return '<option value="'+c+'">'+CAT_LABEL[c]+'</option>';}).join(''); }
+    $('rmfStep').onchange=refreshCats; refreshCats();
+    $('rmfSave').onclick=async function(){
+      var step=+$('rmfStep').value, cat=$('rmfCat').value, title=$('rmfTitle').value.trim(), body=$('rmfBody').value.trim(), link=$('rmfLink').value.trim();
+      if(!title||!body){ if(typeof toast==='function') toast('Add a title and body text'); return; }
+      try{
+        await window.EPIC_SB.from('setter_content').insert({step:step,category:cat,title:title,body:body,media_url:link||null});
+        $('rmfTitle').value=''; $('rmfBody').value=''; $('rmfLink').value='';
+        await loadContent(); renderList(); renderCards();
+        if(typeof toast==='function') toast('✅ Added');
+      }catch(e){ console.error(e); if(typeof toast==='function') toast('⚠️ Could not save'); }
+    };
+    renderList();
+  }
+  function renderList(){
+    var box=$('rmList'); if(!box) return;
+    box.innerHTML=STEPS.map(function(s){
+      var items=CONTENT.filter(function(c){return c.step===s.n;});
+      return '<div style="margin:14px 0"><div class="lbl">Step '+s.n+' — '+s.label+'</div>'+
+        (items.length?items.map(function(c){ return '<div style="display:flex;justify-content:space-between;gap:8px;align-items:center;padding:7px 0;border-bottom:1px solid var(--border)">'+
+          '<div style="min-width:0"><b style="font-size:.82rem">'+esc(c.title)+'</b><div style="font-size:.7rem;color:var(--text2)">'+CAT_LABEL[c.category]+'</div></div>'+
+          '<button data-deact="'+c.id+'" style="font-size:.7rem;padding:5px 9px;border-radius:6px;border:1px solid var(--border);background:var(--surface);cursor:pointer">Deactivate</button></div>'; }).join(''):
+          '<div style="font-size:.78rem;color:var(--muted)">Nothing yet.</div>')+
+        '</div>';
+    }).join('');
+    box.querySelectorAll('[data-deact]').forEach(function(b){ b.onclick=async function(){
+      try{ await window.EPIC_SB.from('setter_content').update({active:false}).eq('id',b.getAttribute('data-deact'));
+        await loadContent(); renderList(); renderCards(); if(typeof toast==='function') toast('Deactivated');
+      }catch(e){ console.error(e); }
+    }; });
+  }
+  function closeManage(){ var m=$('rmManageModal'); if(m) m.remove(); }
+  if($('rmManageBtn')) $('rmManageBtn').onclick=openManage;
+
+  window.RM_init=async function(){
+    await Promise.all([loadContent(),loadState(),checkOwner()]);
+    if(typeof renderQueue==='function') renderQueue();
+    var l=currentLeadSafe();
+    if(l) window.RM_onLeadSelected(l);
+  };
+  window.RM_onLeadSelected=function(lead){
+    if(!lead) return;
+    viewStep=stepOf(lead.id);
+    renderStepper(); renderCards();
+  };
+})();
+</script>
+
+<!-- ===== EPIC Suite: What's new (self-contained, no beta-toggle/network) ===== -->
+<style>
+.epic-modal{position:fixed;inset:0;z-index:1300;background:rgba(18,24,38,.5);display:flex;align-items:center;justify-content:center;padding:18px}
+.epic-modal.hidden{display:none}
+.epic-box{background:var(--surface);border:1px solid var(--border);border-radius:14px;max-width:380px;width:100%;padding:20px;box-shadow:0 12px 40px rgba(18,24,38,.22);text-align:left}
+.epic-box h3{font-size:1.05rem;margin-bottom:6px;color:var(--ink)}
+.epic-box p{font-size:.82rem;color:var(--text2);margin-bottom:14px;line-height:1.5}
+.epic-row{display:flex;gap:8px;margin-top:14px}
+.epic-row button{flex:1;padding:10px;border:none;border-radius:8px;font-weight:800;font-size:.85rem;cursor:pointer}
+.epic-go{background:var(--gold);color:var(--ink)}.epic-cancel{background:var(--surface2);color:var(--text)}
+.epicv-box{max-width:520px;max-height:82vh;overflow:auto}
+.epicv-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px}
+.epicv-head b{font-size:.98rem;color:var(--ink)}.epic-x{cursor:pointer;color:var(--text2);font-size:1.1rem}
+.epicv-entry{padding:12px 0;border-bottom:1px solid var(--border)}.epicv-entry:last-child{border-bottom:none}
+.epicv-v{font-weight:800;color:var(--accent)}.epicv-d{font-size:.72rem;color:var(--muted);margin-left:8px}
+.epicv-entry ul{margin:8px 0 0;padding-left:18px}.epicv-entry li{font-size:.82rem;color:var(--text2);margin-bottom:6px;line-height:1.5}
+#ver{cursor:pointer;font-size:.68rem;padding:3px 10px;border-radius:999px;background:var(--surface);border:1px solid var(--border);color:var(--text2);white-space:nowrap;text-decoration:none}
+#ver:hover{border-color:var(--accent);color:var(--text)}
+</style>
+<script>
+(function(){
+  var TITLE='EPIC Setter — offline test copy';
+  var NOTES=[
+  {v:'1.6.0',d:'2026-07-08',n:[
+   "New 💬 Text Roadmap tab on every prospect — a 7-step SMS nurture sequence (curiosity hook → story → first VSL → deeper content → landing page → ask for the call → next event invite) for leads who aren't ready to book yet.",
+   "Step 4's content picker shows a 🤖 Recommended pick based on what the prospect said in earlier steps — all options stay visible, it just highlights one.",
+   "Owner-only ⚙️ Manage content panel — try adding your own script/link here, it's saved to the fake in-memory dataset (gone on refresh).",
+  ]},
+  ];
+  var badge=document.getElementById('ver');
+  if(badge&&NOTES.length){
+    var v=NOTES[0].v; badge.textContent='v'+v+" · what's new";
+    var vm=document.createElement('div'); vm.className='epic-modal hidden';
+    vm.innerHTML='<div class="epic-box epicv-box"><div class="epicv-head"><b>📋 What\'s new — '+TITLE+'</b><span class="epic-x">✕</span></div><div>'+
+      NOTES.map(function(p){return '<div class="epicv-entry"><span class="epicv-v">v'+p.v+'</span><span class="epicv-d">'+p.d+'</span><ul>'+p.n.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul></div>';}).join('')+'</div></div>';
+    document.body.appendChild(vm);
+    badge.onclick=function(){vm.classList.remove('hidden');};
+    vm.querySelector('.epic-x').onclick=function(){vm.classList.add('hidden');};
+    vm.addEventListener('click',function(e){if(e.target===vm)vm.classList.add('hidden');});
+  }
+})();
+</script>
+
+<!-- ===== OFFLINE bootstrap — reveal the page and kick off the same
+     onEpicAuthed() flow the real sign-in gate would call, now that both
+     the main app script and the Text Roadmap engine above have loaded. ===== -->
+<script>
+(function(){
+  var w=document.querySelector('.wrap'); if(w) w.style.visibility='visible';
+  if(typeof window.onEpicAuthed==='function') window.onEpicAuthed();
+})();
+</script>
+</body>
+</html>
